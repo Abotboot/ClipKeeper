@@ -132,7 +132,7 @@
                                 <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE8F1;" FontSize="12"/></Border>
                             </Button>
                             <Button Style="{StaticResource BtnBare}" Tag="delete" ToolTip="Move to Recycle Bin¦В корзину">
-                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE74D;" FontSize="12" Foreground="#FF8A80"/></Border>
+                                <Border Style="{StaticResource FrameBtn}" Margin="0"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE74D;" FontSize="12" Foreground="#FF8A80"/></Border>
                             </Button>
                         </StackPanel>
                     </Grid>
@@ -195,7 +195,7 @@
                             </Border>
                         </Button>
                         <TextBlock x:Name="starMark" Style="{StaticResource Icon}" Text="&#xE735;" FontSize="12" Foreground="{StaticResource Warn}"
-                                   Opacity="{Binding StarOpacity}" IsHitTestVisible="False"/>
+                                   HorizontalAlignment="Center" Opacity="{Binding StarOpacity}" IsHitTestVisible="False"/>
                     </Grid>
                     <!-- Tag="thumb": frames under the mouse, as on a card -->
                     <Grid Grid.Column="1" Width="72" Height="40" HorizontalAlignment="Left" Tag="thumb" Background="Transparent">
