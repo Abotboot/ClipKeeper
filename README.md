@@ -313,7 +313,7 @@ Ctrl+Z undoes the last cut, Esc drops an unfinished one. Cut parts are skipped w
   1 / 3 / 7 / 30 days or always). **To Ready** next to the folder line saves this one as a usual trim; **Keep in Ready**
   after saving moves a file that's already made.
 - **Smooth preview:** heavy video (HEVC, high bitrate) lags in the player, so a light 720p copy is made in the
-  background (~10 s on the GPU) and the player switches to it seamlessly. The original is always what's saved.
+  background (~5–6 s on the GPU, with progress shown) and the player switches to it seamlessly. The original is always what's saved.
   Copies live in `%TEMP%\dg_trim\proxy` — no more than 8, no older than 3 days.
 - Mode, share target, volume and lanes are remembered; so are the window size and position.
 

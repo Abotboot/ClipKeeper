@@ -370,7 +370,7 @@ namespace DeviceGuard
                 // heavy video is watched via a light copy (if it already exists — right away)
                 string proxy = null;
                 try { proxy = ProxyPath(); } catch { }
-                bool cached = proxy != null && File.Exists(proxy);
+                bool cached = proxy != null && File.Exists(proxy) && new FileInfo(proxy).Length > 0;
                 try { player.Source = new Uri(cached ? proxy : src); player.Play(); player.Pause(); } catch { }
                 if (cached) ShowNote(L.T("smooth preview · 720p", "плавный просмотр · 720p"), true);
                 tick.Start();
