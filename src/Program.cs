@@ -540,6 +540,17 @@ namespace DeviceGuard
             check(Encoders.Quality("hevc", 18).Contains("hevc_amf") && Encoders.Bitrate("1000k", "2000k").Contains("h264_amf"), "encoder: AMD → hevc_amf / h264_amf");
             Encoders.Setting = encWas;
 
+            // smooth preview proxy commands: full-GPU pipelines first with fallback to CPU
+            var nvCmds = TrimWindow.ProxyArgs(Encoders.Nvenc, "in.mp4", 1920, 1080, "out.mp4");
+            var qsvCmds = TrimWindow.ProxyArgs(Encoders.Qsv, "in.mp4", 2560, 1440, "out.mp4");
+            var cpuCmds = TrimWindow.ProxyArgs(Encoders.Cpu, "in.mp4", 1280, 720, "out.mp4");
+            check(nvCmds.Count == 3 && nvCmds[0].Contains("-hwaccel_output_format cuda") && nvCmds[0].Contains("scale_cuda=1280:720:") && nvCmds[1].Contains("flags=fast_bilinear") && nvCmds[2].Contains("libx264") && nvCmds[2].Contains("-tune fastdecode"),
+                  "proxy: NVENC → full CUDA scale + hw/CPU fallbacks");
+            check(qsvCmds.Count == 3 && qsvCmds[0].Contains("-hwaccel_output_format qsv") && qsvCmds[0].Contains("scale_qsv=w=1280:h=720:"),
+                  "proxy: QSV → full QSV scale");
+            check(cpuCmds.Count == 1 && cpuCmds[0].Contains("scale=1280:720:flags=fast_bilinear") && cpuCmds[0].Contains("libx264"),
+                  "proxy: CPU → fast bilinear + ultrafast fastdecode");
+
             // share limits: Discord / Nitro / custom / none
             check(new TrimJob { Target = ShareTarget.Discord }.LimitMb == 10 && new TrimJob { Target = ShareTarget.Nitro }.LimitMb == 500 &&
                   new TrimJob { Target = ShareTarget.Custom, CustomMb = 25 }.LimitMb == 25 && new TrimJob { Target = ShareTarget.Telegram }.LimitMb == 2000,

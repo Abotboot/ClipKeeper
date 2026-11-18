@@ -93,9 +93,11 @@ namespace DeviceGuard
         }
 
         // the light preview copy: speed matters more than quality; null — use the CPU
-        public static string Fast()
+        public static string Fast() { return FastFor(Active); }
+
+        public static string FastFor(string k)
         {
-            switch (Active)
+            switch (k)
             {
                 case Nvenc: return "-c:v h264_nvenc -preset p1 -rc vbr -b:v 8M -maxrate 12M -bufsize 16M";
                 case Amf: return "-c:v h264_amf -quality speed -rc vbr_peak -b:v 8M -maxrate 12M -bufsize 16M";

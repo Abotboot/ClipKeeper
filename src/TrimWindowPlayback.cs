@@ -225,40 +225,96 @@ namespace DeviceGuard
             return codec != "h264" || mbps > 20;
         }
 
-        // while the copy is made (~10 s on the GPU) the original plays; then the player switches seamlessly
+        // commands to try in order for the light 720p preview copy: full-GPU decode+scale+encode first
+        // (avoids GPU->CPU->GPU frame copies and CPU scaling), then hwaccel auto + fast bilinear CPU scale, then ultrafast CPU x264
+        public static List<string> ProxyArgs(string encoder, string src, int srcW, int srcH, string outFile)
+        {
+            int w = 0, h = 0;
+            if (srcW > 0 && srcH > 0)
+            {
+                h = Math.Max(2, Math.Min(srcH, 720) & ~1);
+                w = Math.Max(2, ((int)Math.Round((double)srcW * h / srcH)) & ~1);
+            }
+            string size = w > 0 ? w + ":" + h : "-2:720";
+            string qsvSize = w > 0 ? "w=" + w + ":h=" + h : "w=-1:h=720";
+            string head = "-v error -progress pipe:1 ";
+            string tail = " -g 30 -bf 0 ";
+            string input = "\"" + src + "\"", q = "\"" + outFile + "\"";
+
+            var cmds = new List<string>();
+            if (encoder == Encoders.Nvenc)
+                cmds.Add(head + "-hwaccel cuda -hwaccel_output_format cuda -i " + input + " -map 0:v:0 -an -vf scale_cuda=" + size +
+                         ":interp_algo=bilinear:format=nv12" + tail + Encoders.FastFor(Encoders.Nvenc) + " " + q);
+            else if (encoder == Encoders.Qsv)
+                cmds.Add(head + "-hwaccel qsv -hwaccel_output_format qsv -i " + input + " -map 0:v:0 -an -vf scale_qsv=" + qsvSize +
+                         ":format=nv12" + tail + Encoders.FastFor(Encoders.Qsv) + " " + q);
+
+            string hw = Encoders.FastFor(encoder);
+            string cpuScale = "-hwaccel auto -i " + input + " -map 0:v:0 -an -vf scale=" + size + ":flags=fast_bilinear" + tail + "-pix_fmt yuv420p ";
+            if (hw != null) cmds.Add(head + cpuScale + hw + " " + q);
+            cmds.Add(head + cpuScale + "-c:v libx264 -preset ultrafast -tune fastdecode -crf 25 " + q);
+            return cmds;
+        }
+
+        // while the copy is made (~5 s on the GPU) the original plays; then the player switches seamlessly
         void MakeProxy(string path)
         {
             ShowNote(L.T("preparing smooth preview…", "готовлю плавный просмотр…"), false);
             var token = cts.Token;
             string src = source;   // the copy is made of this clip even if another one is opened meanwhile
             int gen = clipGen;
+            var v = info != null ? info.Streams.FirstOrDefault(x => x.Type == "video") : null;
+            int srcW = v != null ? v.Width : 0, srcH = v != null ? v.Height : 0;
+            double total = Math.Max(0.5, duration);
+            int done = 0;
             Task.Factory.StartNew(() =>
             {
                 Directory.CreateDirectory(ProxyDir);
-                // don't hoard old copies: no older than 3 days and no more than 8
-                var olds = new DirectoryInfo(ProxyDir).GetFiles().OrderByDescending(x => x.LastWriteTime).ToList();
+                // drop stale unfinished parts from interrupted runs; keep up to 8 finished copies, no older than 3 days
+                var dir = new DirectoryInfo(ProxyDir);
+                foreach (var p in dir.GetFiles("*.part.mp4"))
+                    if ((DateTime.Now - p.LastWriteTime).TotalMinutes > 5) TryDelete(p.FullName);
+                var olds = dir.GetFiles("*.mp4").Where(x => !x.Name.EndsWith(".part.mp4", StringComparison.OrdinalIgnoreCase))
+                              .OrderByDescending(x => x.LastWriteTime).ToList();
                 for (int i = 0; i < olds.Count; i++)
                     if (i >= 8 || (DateTime.Now - olds[i].LastWriteTime).TotalDays > 3) TryDelete(olds[i].FullName);
                 string tmp = path + ".part.mp4";
                 try
                 {
-                    string common = "-v error -hwaccel auto -i \"" + src + "\" -map 0:v:0 -an -vf scale=-2:720 -g 30 -bf 0 -pix_fmt yuv420p ";
-                    string hw = Encoders.Fast();
-                    var r = hw != null ? Ffmpeg.Run(common + hw + " \"" + tmp + "\"", token) : null;
-                    if (r == null || r.Code != 0) r = Ffmpeg.Run(common + "-c:v libx264 -preset ultrafast -crf 23 \"" + tmp + "\"", token);
-                    if (r.Code != 0 || !File.Exists(tmp)) { TryDelete(tmp); return false; }
+                    var cmds = ProxyArgs(Encoders.Active, src, srcW, srcH, tmp);
+                    Ffmpeg.Result r = null;
+                    foreach (var cmd in cmds)
+                    {
+                        int lastPct = -1;
+                        r = Ffmpeg.Run(cmd, sec =>
+                        {
+                            int pct = Math.Max(0, Math.Min(99, (int)(sec / total * 100)));
+                            if (pct <= lastPct) return;
+                            lastPct = pct;
+                            W.Dispatcher.BeginInvoke(new Action(() =>
+                            {
+                                if (Thread.VolatileRead(ref done) == 0 && !closed && gen == clipGen)
+                                    ShowNote(L.T("preparing smooth preview… ", "готовлю плавный просмотр… ") + pct + "%", false);
+                            }));
+                        }, token);
+                        if (r.Code == 0 && File.Exists(tmp) && new FileInfo(tmp).Length > 0) break;
+                        TryDelete(tmp);
+                    }
+                    if (r == null || r.Code != 0 || !File.Exists(tmp) || new FileInfo(tmp).Length == 0) { TryDelete(tmp); return false; }
                     TryDelete(path);
                     File.Move(tmp, path);
                     return true;
                 }
                 catch { TryDelete(tmp); throw; }
+                finally { Interlocked.Exchange(ref done, 1); }
             }).ContinueWith(t => W.Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (closed || gen != clipGen) return;
                 if (t.IsFaulted || t.IsCanceled || !t.Result)
                 {
                     ShowNote(null, false);
-                    if (t.IsFaulted) Log.Write("preview copy: " + t.Exception.GetBaseException().Message);
+                    if (t.IsFaulted && !(t.Exception.GetBaseException() is OperationCanceledException))
+                        Log.Write("preview copy: " + t.Exception.GetBaseException().Message);
                     return;
                 }
                 swapping = true;
