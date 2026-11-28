@@ -769,6 +769,9 @@ namespace DeviceGuard
             }
             finally { try { Directory.Delete(marks, true); } catch { } }
 
+            check(!Guard.ObsHasAudio(0) && Guard.ObsHasAudio(0.00007) && Guard.ObsHasAudio(0.0005),
+                  "audio stall: quiet live audio (-83 dB) counts as audio, literal silence (0) does not");
+
             MainWindow.TestFind(check);
             ClipNames.Test(check);
             MainWindow.TestTriage(check);
