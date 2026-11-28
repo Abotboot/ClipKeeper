@@ -70,6 +70,11 @@ namespace DeviceGuard
             return Run(Exe, "-hide_banner -nostdin -y " + args, null, cancel);
         }
 
+        public static Result Run(string args, Action<double> onProgress, CancellationToken cancel)
+        {
+            return Run(Exe, "-hide_banner -nostdin -y " + args, onProgress, cancel);
+        }
+
         static string Q(string path) { return "\"" + path + "\""; }
 
         // ── file analysis ──

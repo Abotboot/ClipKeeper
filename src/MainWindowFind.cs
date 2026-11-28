@@ -378,13 +378,14 @@ namespace DeviceGuard
                 };
                 var today = make("Hunt Showdown - Replay 2026-10-05 18-40-44.mp4", DateTime.Now, 3);
                 var old = make("Replay 2026-08-01 10-00-00.mp4", DateTime.Now.AddDays(-40), 1);
+                var mid = make("Valorant - Mid - 2026-10-05 21-00-00.mp4", DateTime.Now.AddDays(-5), 2);
                 var day = make("Valorant - Clutch - 2026-10-05 21-00-00.mp4", new DateTime(DateTime.Now.Year, 10, 5, 21, 0, 0), 2);
                 check(string.Join("|", Words("  Мост  ВЧЕРА ё ")) == "мост|вчера|е", "library search: words are lower case, ё is е");
                 check(Matches(today, "Hunt Showdown", null, Words("hunt сегодня")) && !Matches(today, "Hunt Showdown", null, Words("hunt вчера")),
                       "library search: a game and today matches, yesterday does not");
                 check(Matches(day, "Valorant", null, Words("5 октября")) && Matches(day, "Valorant", null, Words("05.10 clutch")) && Matches(day, "Valorant", null, Words("october")),
                       "library search: a date in words or digits, a word of the name");
-                var all = new List<FileInfo> { today, old, day };
+                var all = new List<FileInfo> { today, old, mid };
                 Func<FileInfo, string> noGame = f => NoGame.Folder;
                 Func<FileInfo, string> noTitle = f => null;
                 Func<HashSet<string>> none = () => new HashSet<string>();

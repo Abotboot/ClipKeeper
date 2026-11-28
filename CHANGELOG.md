@@ -7,6 +7,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-11-28
+
+### Changed
+- The editor's smooth 720p preview copy now scales on the GPU (CUDA / Quick Sync) instead of copying frames through the
+  CPU, making it roughly twice as fast while showing progress in percent.
+
+### Fixed
+- Recording guard: turning down a playback device's volume in Windows or SteelSeries Sonar could trigger repeated false
+  "OBS stopped getting audio" alarms while OBS was still capturing quiet sound; muting the device in Windows no longer
+  triggers an alarm either.
+- With OBS 32 and newer, a restart after a crash stopped at the question about safe mode, and the replay buffer stayed off
+  until it was answered. ClipKeeper now starts OBS without that question.
+- The message about a missing WebSocket connection now mentions safe mode: since OBS 33 the server doesn't start in it.
+- The icons on a clip's hover buttons sit in the middle of their buttons, the card action row aligns with the right
+  margin, and the favorite star in the list lines up with the selection box.
+- Screen readers: the window buttons, the favorite star, the cover button, the Sources header and the editor's player and
+  timeline buttons had no name, so Narrator read just "button". Now it says "Close", "Play / pause" and so on.
+
 ## [1.3.0] - 2026-10-25
 
 A new look: graphite drawn with thin lines, where covers and clip frames are the only color and red means recording.
@@ -138,7 +156,8 @@ The first public release.
 - Statistics by month and game, and a month recap to share as a picture.
 - First-run setup, starting together with OBS, updates from GitHub releases, English and Russian interface.
 
-[Unreleased]: https://github.com/Alukkart/ClipKeeper/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/Alukkart/ClipKeeper/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/Alukkart/ClipKeeper/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Alukkart/ClipKeeper/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Alukkart/ClipKeeper/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Alukkart/ClipKeeper/compare/v1.1.0...v1.1.1

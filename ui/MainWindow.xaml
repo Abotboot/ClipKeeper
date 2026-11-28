@@ -108,7 +108,7 @@
                         </StackPanel>
                         <!-- a star stays on a favorite; the rest get theirs with the mouse -->
                         <Button x:Name="star" Style="{StaticResource BtnBare}" Tag="fav" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                                Opacity="{Binding StarOpacity}" ToolTip="{Binding StarTip}">
+                                Opacity="{Binding StarOpacity}" ToolTip="{Binding StarTip}" AutomationProperties.Name="{Binding StarTip}">
                             <Border CornerRadius="5" Background="{StaticResource Plate}" Width="24" Height="22">
                                 <TextBlock Style="{StaticResource Icon}" Text="{Binding StarGlyph}" Foreground="{Binding StarBrush}" FontSize="12"
                                            HorizontalAlignment="Center"/>
@@ -120,19 +120,19 @@
                                 <TextBlock Text="{Binding DeleteText}" Foreground="{StaticResource Bad}" FontSize="12" VerticalAlignment="Center"/>
                             </Border>
                             <Button Style="{StaticResource BtnBare}" Tag="trim" ToolTip="Trim¦Обрезать">
-                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="&#xE8C6;" FontSize="12"/></Border>
+                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE8C6;" FontSize="12"/></Border>
                             </Button>
                             <Button Style="{StaticResource BtnBare}" Tag="copy" ToolTip="Copy the file — then Ctrl+V into Discord or Telegram¦Копировать файл — потом Ctrl+V в Discord или Telegram">
-                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="&#xE8C8;" FontSize="12"/></Border>
+                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE8C8;" FontSize="12"/></Border>
                             </Button>
                             <Button Style="{StaticResource BtnBare}" Tag="folder" ToolTip="Show in folder¦Показать в папке">
-                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="&#xE838;" FontSize="12"/></Border>
+                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE838;" FontSize="12"/></Border>
                             </Button>
                             <Button Style="{StaticResource BtnBare}" Tag="return" Visibility="{Binding ReturnVis}" ToolTip="{Binding ReturnTip}">
-                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" FontSize="12"/></Border>
+                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE8F1;" FontSize="12"/></Border>
                             </Button>
                             <Button Style="{StaticResource BtnBare}" Tag="delete" ToolTip="Move to Recycle Bin¦В корзину">
-                                <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" FontSize="12" Foreground="#FF8A80"/></Border>
+                                <Border Style="{StaticResource FrameBtn}" Margin="0"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE74D;" FontSize="12" Foreground="#FF8A80"/></Border>
                             </Button>
                         </StackPanel>
                     </Grid>
@@ -195,7 +195,7 @@
                             </Border>
                         </Button>
                         <TextBlock x:Name="starMark" Style="{StaticResource Icon}" Text="&#xE735;" FontSize="12" Foreground="{StaticResource Warn}"
-                                   Opacity="{Binding StarOpacity}" IsHitTestVisible="False"/>
+                                   HorizontalAlignment="Center" Opacity="{Binding StarOpacity}" IsHitTestVisible="False"/>
                     </Grid>
                     <!-- Tag="thumb": frames under the mouse, as on a card -->
                     <Grid Grid.Column="1" Width="72" Height="40" HorizontalAlignment="Left" Tag="thumb" Background="Transparent">
@@ -223,16 +223,16 @@
                             <TextBlock Text="{Binding DeleteText}" Foreground="{StaticResource Bad}" FontSize="12" VerticalAlignment="Center"/>
                         </Border>
                         <Button Style="{StaticResource BtnBare}" Tag="trim" ToolTip="Trim¦Обрезать">
-                            <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="&#xE8C6;" FontSize="12"/></Border>
+                            <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE8C6;" FontSize="12"/></Border>
                         </Button>
                         <Button Style="{StaticResource BtnBare}" Tag="copy" ToolTip="Copy the file — then Ctrl+V into Discord or Telegram¦Копировать файл — потом Ctrl+V в Discord или Telegram">
-                            <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="&#xE8C8;" FontSize="12"/></Border>
+                            <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE8C8;" FontSize="12"/></Border>
                         </Button>
                         <Button Style="{StaticResource BtnBare}" Tag="fav" ToolTip="{Binding StarTip}">
-                            <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" Text="{Binding StarGlyph}" Foreground="{Binding StarBrush}" FontSize="12"/></Border>
+                            <Border Style="{StaticResource FrameBtn}"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="{Binding StarGlyph}" Foreground="{Binding StarBrush}" FontSize="12"/></Border>
                         </Button>
                         <Button Style="{StaticResource BtnBare}" Tag="delete" ToolTip="Move to Recycle Bin¦В корзину">
-                            <Border Style="{StaticResource FrameBtn}" Margin="0"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" FontSize="12" Foreground="#FF8A80"/></Border>
+                            <Border Style="{StaticResource FrameBtn}" Margin="0"><TextBlock Style="{StaticResource Icon}" HorizontalAlignment="Center" Text="&#xE74D;" FontSize="12" Foreground="#FF8A80"/></Border>
                         </Button>
                     </StackPanel>
                 </Grid>
@@ -363,7 +363,7 @@
                             <TextBlock Text="{Binding CountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#E6E7EA"/>
                         </Border>
                         <Button x:Name="coverBtn" Style="{StaticResource BtnBare}" Tag="cover" Margin="7" Opacity="0"
-                                HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="{Binding CoverBtnVis}" ToolTip="Set your own cover¦Поставить свою обложку">
+                                HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="{Binding CoverBtnVis}" ToolTip="Set your own cover¦Поставить свою обложку" AutomationProperties.Name="Set your own cover¦Поставить свою обложку">
                             <Border Style="{StaticResource FrameBtn}">
                                 <TextBlock Style="{StaticResource Icon}" Text="&#xE8B9;" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
@@ -576,9 +576,9 @@
             </Grid.RowDefinitions>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="10"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button x:Name="BtnMin" Style="{StaticResource ChromeBtn}" Content="&#xE921;"/>
-                <Button x:Name="BtnMax" Style="{StaticResource ChromeBtn}" Content="&#xE922;"/>
-                <Button x:Name="BtnClose" Style="{StaticResource ChromeClose}" Content="&#xE8BB;"/>
+                <Button x:Name="BtnMin" Style="{StaticResource ChromeBtn}" Content="&#xE921;" AutomationProperties.Name="Minimize¦Свернуть"/>
+                <Button x:Name="BtnMax" Style="{StaticResource ChromeBtn}" Content="&#xE922;" AutomationProperties.Name="Maximize¦Развернуть"/>
+                <Button x:Name="BtnClose" Style="{StaticResource ChromeClose}" Content="&#xE8BB;" AutomationProperties.Name="Close¦Закрыть"/>
             </StackPanel>
 
             <Grid Grid.Row="1">
@@ -665,7 +665,7 @@
                         <!-- sources: folded while everything is fine, opens by itself on a device problem -->
                         <Grid x:Name="SourcesHeader" Margin="0,28,0,4">
                             <Button x:Name="BtnSourcesFold" Style="{StaticResource BtnBare}" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                    ToolTip="Show or hide the devices and tracks¦Показать или скрыть устройства и дорожки">
+                                    ToolTip="Show or hide the devices and tracks¦Показать или скрыть устройства и дорожки" AutomationProperties.Name="Show or hide the devices and tracks¦Показать или скрыть устройства и дорожки">
                                 <StackPanel Orientation="Horizontal" Background="Transparent">
                                     <TextBlock x:Name="SourcesChevron" Style="{StaticResource Icon}" Text="&#xE76C;" FontSize="11" Width="20"
                                                Foreground="{StaticResource Muted}"/>
