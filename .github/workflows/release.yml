@@ -18,7 +18,7 @@ permissions:
   actions: read   # SignPath reads this run's details and the unsigned exe artifact
 
 env:
-  FFMPEG_URL: https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip
+  FFMPEG_URL: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip
 
 jobs:
   release:
@@ -203,7 +203,7 @@ jobs:
           **Установка** — ClipKeeper-$env:VERSION-setup.exe (только для тебя, без прав администратора, ярлык в «Пуске») или ClipKeeper-$env:VERSION.zip: распаковать в любую папку и запустить ClipKeeper.exe.
           **Обновление** — «Настройки → О программе → Обновить» или закрыть ClipKeeper в трее и заменить ClipKeeper.exe новым. Настройки, эталон устройств и обложки останутся.
 
-          ffmpeg in the zip: $env:FFMPEG_VERSION ([BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds), GPL, sources there).
+          ffmpeg in the zip: $env:FFMPEG_VERSION ([FFmpeg-Builds/FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds), GPL, sources there).
           "@
           # what changed (CHANGELOG.md, the "Changes" step) first, then how to install
           $notes = (Get-Content changes.md -Raw -Encoding UTF8).Trim() + "`n`n---`n`n" + $notes
