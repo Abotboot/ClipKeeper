@@ -66,11 +66,13 @@ namespace DeviceGuard
 
         // ── device level meter (the same as the green bar in Windows Sound settings) ──
         readonly Dictionary<string, IAudioMeterInformation> meters = new Dictionary<string, IAudioMeterInformation>();
+        readonly Dictionary<string, IAudioEndpointVolume> vols = new Dictionary<string, IAudioEndpointVolume>();
 
-        // peak 0..1 or -1 if the device is unavailable
+        // peak 0..1, 0 when the endpoint is muted / at 0%, or -1 if the device is unavailable
         public float Peak(string id)
         {
             IAudioMeterInformation m;
+            IAudioEndpointVolume v = null;
             if (!meters.TryGetValue(id, out m))
             {
                 IMMDevice dev;
@@ -82,23 +84,47 @@ namespace DeviceGuard
                     if (dev.Activate(ref iid, 23 /* CLSCTX_ALL */, IntPtr.Zero, out o) != 0 || o == null) return -1;
                     m = (IAudioMeterInformation)o;
                     meters[id] = m;
+                    var vid = typeof(IAudioEndpointVolume).GUID;
+                    object vo;
+                    vols[id] = dev.Activate(ref vid, 23 /* CLSCTX_ALL */, IntPtr.Zero, out vo) == 0 ? vo as IAudioEndpointVolume : null;
                 }
                 finally { Marshal.ReleaseComObject(dev); }
+            }
+            vols.TryGetValue(id, out v);
+            if (v != null)
+            {
+                bool muted;
+                float scalar;
+                if (v.GetMute(out muted) != 0 || v.GetMasterVolumeLevelScalar(out scalar) != 0)
+                {
+                    DropMeter(id);
+                    return -1;
+                }
+                if (muted || scalar <= 0.0001f) return 0f;
             }
             float p;
             if (m.GetPeakValue(out p) != 0)
             {
-                meters.Remove(id);
-                Marshal.ReleaseComObject(m);
+                DropMeter(id);
                 return -1;
             }
             return p;
         }
 
+        void DropMeter(string id)
+        {
+            IAudioMeterInformation m;
+            if (meters.TryGetValue(id, out m)) { meters.Remove(id); if (m != null) try { Marshal.ReleaseComObject(m); } catch { } }
+            IAudioEndpointVolume v;
+            if (vols.TryGetValue(id, out v)) { vols.Remove(id); if (v != null) try { Marshal.ReleaseComObject(v); } catch { } }
+        }
+
         public void ResetMeters()
         {
-            foreach (var m in meters.Values) try { Marshal.ReleaseComObject(m); } catch { }
+            foreach (var m in meters.Values) if (m != null) try { Marshal.ReleaseComObject(m); } catch { }
             meters.Clear();
+            foreach (var v in vols.Values) if (v != null) try { Marshal.ReleaseComObject(v); } catch { }
+            vols.Clear();
         }
 
         void Fire()
@@ -187,6 +213,24 @@ namespace DeviceGuard
         [PreserveSig] int GetMeteringChannelCount(out int count);
         [PreserveSig] int GetChannelsPeakValues(int count, [MarshalAs(UnmanagedType.LPArray)] float[] peaks);
         [PreserveSig] int QueryHardwareSupport(out int mask);
+    }
+
+    [ComImport, Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IAudioEndpointVolume
+    {
+        [PreserveSig] int RegisterControlChangeNotify(IntPtr notify);
+        [PreserveSig] int UnregisterControlChangeNotify(IntPtr notify);
+        [PreserveSig] int GetChannelCount(out uint count);
+        [PreserveSig] int SetMasterVolumeLevel(float levelDb, ref Guid context);
+        [PreserveSig] int SetMasterVolumeLevelScalar(float level, ref Guid context);
+        [PreserveSig] int GetMasterVolumeLevel(out float levelDb);
+        [PreserveSig] int GetMasterVolumeLevelScalar(out float level);
+        [PreserveSig] int SetChannelVolumeLevel(uint channel, float levelDb, ref Guid context);
+        [PreserveSig] int SetChannelVolumeLevelScalar(uint channel, float level, ref Guid context);
+        [PreserveSig] int GetChannelVolumeLevel(uint channel, out float levelDb);
+        [PreserveSig] int GetChannelVolumeLevelScalar(uint channel, out float level);
+        [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, ref Guid context);
+        [PreserveSig] int GetMute([MarshalAs(UnmanagedType.Bool)] out bool mute);
     }
 
     [ComImport, Guid("7991EEC9-7E89-4D85-8390-6C703CEC60C0"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

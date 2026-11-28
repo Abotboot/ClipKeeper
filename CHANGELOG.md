@@ -12,6 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
   CPU, making it roughly twice as fast while showing progress in percent.
 
 ### Fixed
+- Recording guard: turning down a playback device's volume in Windows or SteelSeries Sonar could trigger repeated false
+  "OBS stopped getting audio" alarms while OBS was still capturing quiet sound; muting the device in Windows no longer
+  triggers an alarm either.
 - With OBS 32 and newer, a restart after a crash stopped at the question about safe mode, and the replay buffer stayed off
   until it was answered. ClipKeeper now starts OBS without that question.
 - The message about a missing WebSocket connection now mentions safe mode: since OBS 33 the server doesn't start in it.

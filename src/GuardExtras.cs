@@ -168,7 +168,8 @@ namespace DeviceGuard
         }
 
         const float WinThreshold = 0.01f;     // −40 dB: something is definitely playing in Windows
-        const double ObsThreshold = 0.0005;   // −66 dB: OBS gets at least some signal
+        const double ObsThreshold = 0.00001;  // −100 dB: any real non-zero signal in OBS (a stuck WASAPI source gives 0; a lowered Windows/Sonar volume can bring quiet audio down to −80 dB)
+        internal static bool ObsHasAudio(double peak) { return peak > ObsThreshold; }
         readonly ConcurrentDictionary<string, AudioWatch> audioWatch = new ConcurrentDictionary<string, AudioWatch>();
         long lastMeterTicks;
         volatile bool resetMeters;
@@ -190,7 +191,7 @@ namespace DeviceGuard
                     var arr = ch as object[];
                     if (arr != null && arr.Length >= 3) peak = Math.Max(peak, ToD(arr[2]));   // peak before the mixer volume
                 }
-                if (peak > ObsThreshold) lock (w) w.ObsLast = now;
+                if (ObsHasAudio(peak)) lock (w) w.ObsLast = now;
             }
         }
 
