@@ -435,7 +435,7 @@ notice. It comes without any warranty.
 
 The release zip also contains **ffmpeg** — a separate program under the GPL, which ClipKeeper runs for trimming and
 previews; its license is in `ffmpeg\LICENSE.txt`, its source code at
-[BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) and [ffmpeg.org](https://ffmpeg.org).
+[FFmpeg-Builds/FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds) and [ffmpeg.org](https://ffmpeg.org).
 
 ## Build and release
 
@@ -452,7 +452,7 @@ previews; its license is in `ffmpeg\LICENSE.txt`, its source code at
   languages from the current interface (about 20 s). It shows real things, like `--preview`: clips from `D:\Sources`,
   covers, your settings — so it runs locally, not in Actions. The slides stay in `preview\showcase-<lang>\`;
   the screens and captions are in `src/PreviewShowcase.cs`.
-- **ffmpeg** for running locally: `ffmpeg.exe` and `ffprobe.exe` from a [BtbN build](https://github.com/BtbN/FFmpeg-Builds/releases)
+- **ffmpeg** for running locally: `ffmpeg.exe` and `ffprobe.exe` from [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases)
   (`ffmpeg-master-latest-win64-gpl.zip`, the `bin` folder) go into `ffmpeg\` next to the exe. They're not in git.
 - **GitHub Actions** (`.github/workflows/`):
   - `build.yml` — every push to `main` and every pull request: build + `--selftest`; the exe is in the run artifacts;
