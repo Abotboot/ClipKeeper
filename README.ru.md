@@ -439,7 +439,7 @@ ClipKeeper бесплатный, с открытым кодом, под [лиц�
 указание авторства. Без каких-либо гарантий.
 
 В архиве релиза есть и **ffmpeg** — отдельная программа под GPL, которую ClipKeeper запускает для обрезки и
-просмотра; её лицензия — в `ffmpeg\LICENSE.txt`, исходники — в [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds)
+просмотра; её лицензия — в `ffmpeg\LICENSE.txt`, исходники — в [FFmpeg-Builds/FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds)
 и на [ffmpeg.org](https://ffmpeg.org).
 
 ## Сборка и выпуск
@@ -457,7 +457,7 @@ ClipKeeper бесплатный, с открытым кодом, под [лиц�
   языках по текущему интерфейсу (секунд 20). Показывает настоящее, как `--preview`: клипы из `D:\Sources`, обложки,
   твои настройки — поэтому запускается локально, а не в Actions. Слайды остаются в `preview\showcase-<язык>\`;
   экраны и подписи — в `src/PreviewShowcase.cs`.
-- **ffmpeg** для локального запуска: `ffmpeg.exe` и `ffprobe.exe` из [сборки BtbN](https://github.com/BtbN/FFmpeg-Builds/releases)
+- **ffmpeg** для локального запуска: `ffmpeg.exe` и `ffprobe.exe` из [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases)
   (`ffmpeg-master-latest-win64-gpl.zip`, папка `bin`) положить в `ffmpeg\` рядом с exe. В git их нет.
 - **GitHub Actions** (`.github/workflows/`):
   - `build.yml` — на каждый пуш в `main` и pull request: сборка и `--selftest`, exe лежит в артефактах запуска;
