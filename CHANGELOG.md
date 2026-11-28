@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-11-28
+
 ### Changed
 - The editor's smooth 720p preview copy now scales on the GPU (CUDA / Quick Sync) instead of copying frames through the
   CPU, making it roughly twice as fast while showing progress in percent.
@@ -154,7 +156,8 @@ The first public release.
 - Statistics by month and game, and a month recap to share as a picture.
 - First-run setup, starting together with OBS, updates from GitHub releases, English and Russian interface.
 
-[Unreleased]: https://github.com/Alukkart/ClipKeeper/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/Alukkart/ClipKeeper/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/Alukkart/ClipKeeper/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Alukkart/ClipKeeper/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Alukkart/ClipKeeper/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Alukkart/ClipKeeper/compare/v1.1.0...v1.1.1
