@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+### Fixed
+- File sizes in the library and editor now use the decimal separator of the selected interface language.
+
 ## [1.3.1] - 2026-11-28
 
 ### Changed

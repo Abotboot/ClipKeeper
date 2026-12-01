@@ -90,7 +90,7 @@ namespace DeviceGuard
             string date = when.Date == DateTime.Today ? L.T("today", "сегодня") : when.Date == DateTime.Today.AddDays(-1) ? L.T("yesterday", "вчера")
                         : when.ToString(when.Year == DateTime.Now.Year ? "d MMM" : "d MMM yyyy", L.Culture);
             double mb = f.Length / 1048576.0;
-            string size = mb >= 1024 ? (mb / 1024).ToString("0.0") + L.T(" GB", " ГБ") : mb.ToString("0") + L.T(" MB", " МБ");
+            string size = mb >= 1024 ? (mb / 1024).ToString("0.0", L.Culture) + L.T(" GB", " ГБ") : mb.ToString("0", L.Culture) + L.T(" MB", " МБ");
 
             string at = date + ", " + when.ToString("HH:mm");
             return new ClipVm

@@ -719,7 +719,7 @@ namespace DeviceGuard
         public static string Size(long bytes)
         {
             double mb = bytes / 1048576.0;
-            return mb >= 1024 ? (mb / 1024).ToString("0.00", Inv) + L.T(" GB", " ГБ") : mb.ToString(mb < 10 ? "0.0" : "0", Inv) + L.T(" MB", " МБ");
+            return mb >= 1024 ? (mb / 1024).ToString("0.00", L.Culture) + L.T(" GB", " ГБ") : mb.ToString(mb < 10 ? "0.0" : "0", L.Culture) + L.T(" MB", " МБ");
         }
 
         static void TryDelete(string p)

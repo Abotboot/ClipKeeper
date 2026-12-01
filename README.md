@@ -71,6 +71,7 @@ Both halves work on their own — turn off the one you don't need in **Settings 
 | | One search for everything (Ctrl+K): clips in every folder, games, actions |
 
 The interface is in **English and Russian** (Settings → General → Language · Язык; by default it follows Windows).
+File sizes in the library and editor use the decimal separator of the interface language.
 ClipKeeper's own windows are hidden from OBS capture and screenshots, so they never end up in a clip.
 
 ## Install

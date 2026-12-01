@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -263,6 +264,26 @@ namespace DeviceGuard
                 sb.AppendLine((ok ? "PASS " : "FAIL ") + what);
                 if (!ok) fails++;
             };
+
+            const long sizeBytes = 1536L * 1024 * 1024;
+            string previousLanguage = L.Code;
+            var previousCulture = Thread.CurrentThread.CurrentCulture;
+            try
+            {
+                L.Init(L.En);
+                Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
+                check(Fmt.Size(sizeBytes) == "1.5 GB" && Trimmer.Size(sizeBytes) == "1.50 GB",
+                      "English file sizes use a decimal point on a Russian system");
+                L.Init(L.Ru);
+                Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+                check(Fmt.Size(sizeBytes) == "1,5 ГБ" && Trimmer.Size(sizeBytes) == "1,50 ГБ",
+                      "Russian file sizes use a decimal comma on an English system");
+            }
+            finally
+            {
+                L.Init(previousLanguage);
+                Thread.CurrentThread.CurrentCulture = previousCulture;
+            }
 
             const string GAME = "SteelSeries Sonar - Gaming (SteelSeries Sonar Virtual Audio Device)";
             const string MON = "MSI MAG 275QF: 2560x1440 @ 0,0 (Основной монитор)";

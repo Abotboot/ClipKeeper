@@ -705,7 +705,7 @@ namespace DeviceGuard
         public static string Size(long bytes)
         {
             double gb = bytes / 1073741824.0;
-            return gb >= 1 ? gb.ToString("0.#") + L.T(" GB", " ГБ") : (bytes / 1048576.0).ToString("0") + L.T(" MB", " МБ");
+            return gb >= 1 ? gb.ToString("0.#", L.Culture) + L.T(" GB", " ГБ") : (bytes / 1048576.0).ToString("0", L.Culture) + L.T(" MB", " МБ");
         }
     }
 }
